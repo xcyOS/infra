@@ -1,0 +1,30 @@
+/* xcyOS reference waybar style. The colours are the xcy theme's:
+   `xcy theme set` writes xcy-colors.css next to this file. */
+@import "xcy-colors.css";
+
+* {
+    font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+window#waybar {
+    background: alpha(@bg, 0.92);
+    color: @fg;
+    border-bottom: 2px solid @border;
+}
+#workspaces button {
+    padding: 0 8px;
+    color: @muted;
+    border-bottom: 2px solid transparent;
+}
+#workspaces button.active {
+    color: @fg;
+    border-bottom: 2px solid @accent;
+}
+#clock, #cpu, #memory, #battery, #network, #pulseaudio, #tray {
+    padding: 0 10px;
+}
+#clock { color: @accent; font-weight: bold; }
+#battery.warning { color: @warning; }
+#battery.critical { color: @error; }
+#network.disconnected { color: @warning; }

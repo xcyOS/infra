@@ -1,0 +1,22 @@
+// xcyOS — niri user config (live-session skeleton; v7, ADR-045)
+//
+// Three tiers, same model as the Hyprland flavor (ADR-034/035):
+//   1. SYSTEM defaults (included below — shipped by xcyos-defaults)
+//   2. machine-written fragments: the xcy THEME (`xcy theme set`) and the
+//      xcy OVERRIDES (`xcy config set niri ...`); optional includes, so a
+//      missing fragment is a log warning, not a broken config (niri 26.04)
+//   3. YOUR overrides (after the includes: later values win)
+// niri live-reloads safely (an invalid edit keeps the last working state;
+// `niri validate` checks offline).
+
+include "/usr/share/xcyos/defaults/niri/00-input.kdl"
+include "/usr/share/xcyos/defaults/niri/10-layout.kdl"
+include "/usr/share/xcyos/defaults/niri/20-keybinds.kdl"
+include "/usr/share/xcyos/defaults/niri/30-appearance.kdl"
+include "/usr/share/xcyos/defaults/niri/40-spawn.kdl"
+include "/usr/share/xcyos/defaults/niri/50-window-rules.kdl"
+include optional=true "xcy-theme.kdl"
+include optional=true "xcy.kdl"
+
+// Your overrides below this line — e.g.:
+// layout { gaps 12 }

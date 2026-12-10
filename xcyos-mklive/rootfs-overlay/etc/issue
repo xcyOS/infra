@@ -1,0 +1,10 @@
+
+xcyOS live system (\l)
+
+  The desktop (labwc) starts on tty1; log in on tty2 for a console.
+  Users: anon / voidlinux, root / voidlinux
+  (anon may use sudo without a password).
+
+  Install xcyOS:   Super+I on the desktop, or here: sudo xcy install --tui
+  Health check:    xcy doctor
+

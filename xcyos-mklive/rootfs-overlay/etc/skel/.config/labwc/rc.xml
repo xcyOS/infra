@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  xcyOS - the LIVE user's labwc config (live-session skeleton; ADR-X24)
+
+  The live medium only: `xcy install` leaves this file out of the
+  installed system's skel, so installed users start with no user tier
+  (the system tier in /etc/xdg/labwc is the whole desktop).
+
+  Three tiers, the same model as the other desktops; labwc reads them in
+  this order because xcyos-session starts it with merge-config:
+    1. SYSTEM: /etc/xdg/labwc/rc.xml (-> /usr/share/xcyos/defaults/labwc)
+    2. THEME: ~/.local/share/themes/xcyos/labwc/themerc (`xcy theme set`)
+    3. YOU: this file and ~/.config/labwc/themerc-override, read last
+-->
+<labwc_config>
+  <keyboard>
+    <!-- the live medium: the installer one key away -->
+    <keybind key="W-i"><action name="Execute" command="xcy term -- sudo xcy install --tui" /></keybind>
+  </keyboard>
+</labwc_config>

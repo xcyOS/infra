@@ -1,0 +1,44 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab, on
+top of 0001.
+
+3. `-v xcyos-kernel[-flavor]`: upstream accepts only linux<ver>,
+   linux-mainline/lts and linux-asahi, so our kernel package was rejected
+   ("-v option must be in format linux<version>"). The new case installs it
+   with linux-base, ignores `linux` and `linux-headers` (dkms depends on the
+   latter, which would pull the stock kernel's header tree next to ours),
+   and maps KERNELVERSION to the template's module directory name
+   (7.3.6_1 -> 7.3.6-xcyos_1, -xcyos-znver5_1 for the znver5 flavor), which
+   vmlinuz-$KERNELVERSION and dracut --kver need.
+
+Apply after 0001: patch -d void-mklive -p1 < 0002-xcyos-kernel-package.patch
+
+--- a/mklive.sh
++++ b/mklive.sh
+@@ -645,6 +645,12 @@
+         IGNORE_PKGS+=(linux)
+         PACKAGE_LIST+=(linux-asahi linux-base)
+         ;;
++    xcyos-kernel|xcyos-kernel-+([a-z0-9]))
++        # xcyOS: our own kernel package; linux-headers is ignored too, or
++        # dkms (nvidia-dkms) pulls in the stock kernel's header tree
++        IGNORE_PKGS+=(linux linux-headers)
++        PACKAGE_LIST+=("$LINUX_VERSION" linux-base)
++        ;;
+     linux)
+         PACKAGE_LIST+=(linux)
+         LINUX_VERSION="$(XBPS_ARCH=$TARGET_ARCH $XBPS_QUERY_CMD -r "$ROOTFS" ${XBPS_REPOSITORY:=-R} -x linux | grep 'linux[0-9._]\+')"
+@@ -666,6 +672,14 @@
+     die "Failed to find kernel package version"
+ fi
+ 
++# xcyOS: the module directory and vmlinuz carry the flavor tag
++# (xcyos-kernel template: _kernver=${version}-xcyos[-flavor]_${revision})
++case "$LINUX_VERSION" in
++    xcyos-kernel*)
++        KERNELVERSION="${KERNELVERSION%%_*}-xcyos${LINUX_VERSION#xcyos-kernel}_${KERNELVERSION##*_}"
++        ;;
++esac
++
+ : ${OUTPUT_FILE="void-live-${TARGET_ARCH}-${KERNELVERSION}-$(date -u +%Y%m%d).iso"}
+ 
+ print_step "Installing software to generate the image: ${REQUIRED_PKGS[*]} ..."

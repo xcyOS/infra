@@ -1,0 +1,42 @@
+# Where this tree comes from
+
+This repository is written by `xcy export` from the xcyOS source tree; it is not
+edited by hand, and a change made here is overwritten by the next export.
+
+* source commit: `17e01a52c55418f583b99a321e50613dfed16320`
+* files: 30
+
+## SHA-256 of every file
+
+```text
+6572129f4bcd6a9c5f5b6f1c1c5be9964d9104f7d06fedbef68d7af600adbc4b  LICENSE
+a3d856c0fbaa3ed59271d0cc19fd894fb1d95cff4af4f691360ebcbe0f31b27a  NOTICE
+2bc353dd8d5f65d1762339aedfedbd791df32b801b758389fabf40673e40a35a  README.md
+bf1e0f58d92812bf595f8b2a7261a4eda87b0e748ba9beec44ec604ac59a69e6  SECURITY.md
+e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
+21b6f39ab02202a17a2ebbf1029728e4dd0046ef68f9340261115e3022ba48ff  docs/UPSTREAM-MAP.md
+8c337daf40b443ec65fc4790802f205bd49094be316af495f660ea274f62fcb9  xcyos-mklive/FORK.md
+9f0258d10bf03dd88ab2c68866c07939968485adb31f2d932165ba32d527143a  xcyos-mklive/packages.hyprland.txt
+cc1302b18fd57b493adea4235415263f62f982a2d9efe79531012f5a36b8018f  xcyos-mklive/packages.labwc.txt
+ad135b66254690778da7b73dc352a2ba3b7ae0fff779342377f7bd3dd405fcac  xcyos-mklive/packages.mango.txt
+3a1e7421d26b5aef2ec81a7bd8d78aae7144426ebfba45d0621092fc01759e8c  xcyos-mklive/packages.niri.txt
+ff8b2eb18a3007362bb0d4ba01fe0f744750b30c0e6a52c94f5debd311802f7f  xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
+888cf41fd363fd9e3e77cb5220e1e8db227ddd7da6b252da47ef6eda760bf88b  xcyos-mklive/patches/0002-xcyos-kernel-package.patch
+441e4f765cee82d0c216f9051e2525efbf4e21c78fdfb07cd3661e1c36f50ae5  xcyos-mklive/postsetup.sh
+8360b8105147e1e05e33083157cd9c3165f5d2e1d5c2736dafea134d38948720  xcyos-mklive/rootfs-overlay/etc/issue
+80758f0c44582b815246d214bc8ee5440b5fbcf1d49c6dda8b63041062a20a66  xcyos-mklive/rootfs-overlay/etc/skel/.config/alacritty/alacritty.toml
+0ec15394d0330f0de33b0f01a023921dcec28e286407c753842c3e2430ec85ca  xcyos-mklive/rootfs-overlay/etc/skel/.config/dunst/dunstrc
+4d82377d95bf1348fe988f52d2ff17b9ae71bd6d40b2ab32bcbacfbe7b1df1e3  xcyos-mklive/rootfs-overlay/etc/skel/.config/foot/foot.ini
+443fe6a13d373baffa51c637b902f85af832bbe8b3cb0bbd9011b5fac9f587ac  xcyos-mklive/rootfs-overlay/etc/skel/.config/fuzzel/fuzzel.ini
+bb6aa7956d230b0439fa286b50e4565609de65bc3a650bb7385023ec3bb3d85a  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hypridle.conf
+28e7e82cef1f7c14042e52e95590fe2b543aec93b4bf4fe72f7e86117acc3415  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprland.lua
+7e654de643e1ceab04549714075114c5065c500dfa6aac0c3e3a0de8c35b552b  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprlock.conf
+2a75d40ef3a373d973de89c08ef5cca75a9db445bf85ab0194ce348f87f3501c  xcyos-mklive/rootfs-overlay/etc/skel/.config/kitty/kitty.conf
+b581c0bd070f059a361c6e77516d27330cab64bc5c3eec49cbb3d36d99ad0dc2  xcyos-mklive/rootfs-overlay/etc/skel/.config/labwc/rc.xml
+3a8398978d0f4b0c513cbc4f8023b2ad77cc6a208f5173f4ece1702127684b83  xcyos-mklive/rootfs-overlay/etc/skel/.config/mango/config.conf
+b434d8b30afc0e9a386f87d1bb9bf77aa94271b09b7746c3757e00388e52ea93  xcyos-mklive/rootfs-overlay/etc/skel/.config/niri/config.kdl
+5e0d5eacde894fca674fa1e6923a036489f901c6dd0a24f6f80455aae8ec32f2  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/config
+39447cb9d89bf0df3aaa6f5773a316ddc8f9f072be43e3eab58380f8b6b36dff  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/style.css
+81f97de8f683eea00a770ff600639a659074d99ead7da801b69b64e937908560  xcyos-mklive/rootfs-overlay/usr/share/applications/xcyos-install.desktop
+46f902d1243344b3ca911f91f410fa61d042a2ad0c0b2f07983d5761b65a32b4  TOOLCHAIN.md
+```

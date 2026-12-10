@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install xcyOS
+Comment=Install xcyOS to this computer (from the live medium, offline when the ISO carries its repository)
+Exec=xcy term -- sudo xcy install --tui
+Icon=system-software-install
+Terminal=false
+Categories=System;

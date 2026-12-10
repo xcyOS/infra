@@ -1,0 +1,20 @@
+# xcyOS reference dunst config (live ISO + installed default).
+# Colours: ~/.config/dunst/dunstrc.d/50-xcy-theme.conf, written by
+# `xcy theme set` (dunst reads its drop-ins after this file).
+[global]
+    follow = mouse
+    origin = top-right
+    offset = 12x48
+    width = 380
+    frame_width = 2
+    font = DejaVu Sans 10
+    corner_radius = 6
+
+[urgency_low]
+    timeout = 4
+
+[urgency_normal]
+    timeout = 6
+
+[urgency_critical]
+    timeout = 0

@@ -1,0 +1,47 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab
+(2026-09-09, the commit Ryoku pins).
+
+1. Volume label VOID_LIVE -> XCYOS_LIVE (FORK.md item 2; checked by
+   xcy iso verify and xcy-qa).
+2. XCYOS_ISO_ROOT_REPO: copy a signed offline XBPS repository to
+   /xcyos/repo on the ISO before the image is written (ADR-X03). At boot it
+   is at /run/initramfs/live/xcyos/repo, where `xcy install` looks first.
+
+Apply: patch -d void-mklive -p1 < 0001-xcyos-label-and-offline-repo.patch
+
+--- a/mklive.sh
++++ b/mklive.sh
+@@ -295,7 +295,7 @@
+ menuentry "${entrytitle}" --id "${id}" ${hotkey:+--hotkey $hotkey} {
+     set gfxpayload="keep"
+     linux (\${voidlive})/boot/${KERNEL_IMG} \\
+-        root=live:CDLABEL=VOID_LIVE ro init=/sbin/init \\
++        root=live:CDLABEL=XCYOS_LIVE ro init=/sbin/init \\
+         rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \\
+         vconsole.unicode=1 vconsole.keymap=${KEYMAP} locale.LANG=${LOCALE} ${cmdline}
+     initrd (\${voidlive})/boot/initrd
+@@ -460,7 +460,7 @@
+     XORRISO_ARGS=(
+         -iso-level 3 -rock -joliet -joliet-long -max-iso9660-filenames -omit-period
+         -omit-version-number -relaxed-filenames -allow-lowercase
+-        -volid VOID_LIVE
++        -volid XCYOS_LIVE
+     )
+ 
+     if [ "$IMAGE_TYPE" = hybrid ]; then
+@@ -726,6 +726,15 @@
+ print_step "Generating squashfs image ($SQUASHFS_COMPRESSION) from rootfs..."
+ generate_squashfs
+ 
++if [ -n "${XCYOS_ISO_ROOT_REPO:-}" ]; then
++    # xcyOS: carry the offline install repository on the ISO (ADR-X03),
++    # the same mechanism Ryoku uses (void/iso/mklive-root-repo.patch).
++    [ -s "$XCYOS_ISO_ROOT_REPO/x86_64-repodata" ]         || die "xcyOS ISO-root repository is missing or has no repodata"
++    print_step "Copying the xcyOS offline repository to the ISO root..."
++    mkdir -p "$IMAGEDIR/xcyos"
++    cp -a "$XCYOS_ISO_ROOT_REPO" "$IMAGEDIR/xcyos/repo"         || die "Failed to copy the xcyOS offline repository"
++fi
++
+ print_step "Generating ISO image..."
+ generate_iso_image
+ 

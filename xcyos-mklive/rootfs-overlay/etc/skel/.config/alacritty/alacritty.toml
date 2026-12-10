@@ -1,0 +1,12 @@
+# xcyOS reference alacritty config (live ISO + installed default).
+# Colours: the xcy theme's rendered palette (`xcy theme set` rewrites it);
+# keys in this file override it.
+[general]
+import = ["~/.local/state/xcyos/theme/current/alacritty.toml"]
+
+[font]
+normal = { family = "DejaVu Sans Mono" }
+size = 10.0
+
+[window]
+opacity = 0.95

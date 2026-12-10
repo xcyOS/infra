@@ -1,0 +1,33 @@
+xcyOS-infra
+Copyright (c) 2026, the xcyOS Project
+
+What is in this repository, and under which terms
+--------------------------------------------------
+
+* xcyos-mklive/   two patches against void-mklive (BSD-2-Clause, the Void
+                  Linux team) and the overlay files of the live image,
+                  written for xcyOS: BSD-2-Clause (LICENSE).
+* docs/, README.md, TOOLCHAIN.md, SECURITY.md
+                  BSD-2-Clause.
+
+Where ideas came from
+---------------------
+
+The installer, the boot guard and several defaults follow what Odyssey
+Linux and Ryoku Linux (both GPL-3.0) and AerynOS's tools (MPL-2.0) do.
+Their behaviour was studied and written again from scratch; none of their
+source is in xcyOS.
+
+What an xcyOS image contains
+----------------------------
+
+An xcyOS ISO is Void Linux packages, the packages built from the
+templates in xcyOS-pkgs, the `xcy` toolchain as a binary package, and the
+proprietary NVIDIA driver in the offline repository when the image is
+built with it. Each package's licence is in its metadata:
+`xbps-query -p license PACKAGE`.
+
+Not in this repository
+----------------------
+
+The source of the `xcy` toolchain.

@@ -1,0 +1,176 @@
+# packages.mango.txt — xcyOS MANGO DESKTOP image manifest (ADR-X17)
+#
+# The mango flavor: MangoWC (wlroots, dwl lineage, scenefx effects) with a
+# Waybar session stack. mango is an overlay template (Void ships its whole
+# dependency set but not mango); everything else is a Void package. The
+# Rust-vs-C tier table for this set: docs/RUST-TIERS.md.
+#
+# Base layer (base-system, xcyos-kernel, xcyos-defaults) arrives via
+# `mklive -b xcyos-base-system` and is NOT repeated here. The audio
+# stack IS listed explicitly (the required-set gate checks it).
+
+# --- Compositor session (XCYOS OVERLAY + VOID) -------------------------------------
+mango                             # overlay 0.19.10; wlroots 0.20 + scenefx 0.5
+hyprlock                          # overlay 0.9.7; ext-session-lock-v1 locker (shared)
+Waybar                            # capital W; the bar (ext/workspaces for mango tags)
+
+# --- Seat / session plumbing (VOID) -----------------------------------------------
+seatd                             # session backend fallback
+elogind                           # libseat logind backend + loginctl
+dbus
+polkit
+
+# --- Audio (VOID; user-session daemons via the 40-autostart tier) -----------------
+pipewire
+wireplumber
+alsa-pipewire
+pulseaudio-utils
+
+# --- Session companions (VOID; verified names) ------------------------------------
+fuzzel                            # xcy menu's dmenu flow (layer-shell)
+foot                              # terminal (shared with the Hyprland flavor)
+swayidle                          # idle daemon (C — tracked in RUST-TIERS.md)
+swaybg                            # wallpaper (C — tracked)
+dunst                             # notifications (shared with the hypr flavor)
+grim
+slurp
+wl-clipboard
+cliphist
+wlsunset
+polkit-gnome                      # small GTK polkit agent (hyprpolkitagent is Qt6-heavy)
+brightnessctl
+playerctl
+wlr-randr                         # monitors: xcy display (wlr-output-management, ADR-X26)
+
+# --- Portals (VOID; screencast via xdg-desktop-portal-wlr, chosen by the
+#     mango-portals.conf mango installs) ----------------------------------------------
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+
+# --- Fonts / basics (VOID) ----------------------------------------------------------
+dejavu-fonts-ttf
+terminus-font
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-utils
+
+# --- GPU (VOID; `xcy gpu`) ----------------------------------------------------------
+# The live image carries every driver so it boots on any GPU; at boot
+# `xcy gpu policy` picks nouveau or nvidia, and the installer replaces this
+# block with the plan for the machine (xcy_distro::gpu). Firmware comes
+# from linux-base. 32-bit userspace is the installer's --multilib.
+void-repo-nonfree                 # the NVIDIA driver's repository
+mesa-dri                          # OpenGL; llvmpipe when nothing else works
+vulkan-loader
+mesa-vulkan-radeon                # AMD (RADV, never amdvlk)
+mesa-vulkan-intel                 # Intel (ANV)
+mesa-vulkan-nouveau               # NVIDIA fallback (NVK) when nvidia cannot load
+mesa-vaapi                        # video decode: AMD and nouveau
+intel-video-accel                 # video decode: Intel (iHD + i965)
+clang                             # DKMS toolchain: the kernel is clang-built, so are its modules
+lld                               # DKMS toolchain: the linker the kernel was linked with
+llvm                              # DKMS toolchain: llvm-ar, llvm-nm, llvm-objcopy
+nvidia                            # Turing and newer: open modules (DKMS), libs, GSP firmware
+nvidia-vaapi-driver               # video decode: NVIDIA
+xcyos-kernel-headers              # DKMS builds the nvidia module against our kernel
+
+# --- Gaming / observation (same policy as the other flavors) -----------------------
+gamemode
+MangoHud                          # capital M — the actual Void name
+
+# --- Desktop shell (VOID; ADR-X20: one shell on every desktop, `xcy shell`) ------
+quickshell                        # QML shell toolkit 0.3.2: bar, launcher, notifications, lock, OSD, settings
+qt6-declarative                   # QtQuick and Layouts for the shell's QML
+qt6-wayland                       # the Qt Wayland platform plugin
+qt6-svg                           # SVG icons (quickshell depends on it)
+cage                              # ADR-X30: kiosk compositor of the optional graphical greeter (xcy greeter use graphical)
+
+# --- xcyOS tooling (XCYOS OVERLAY) ------------------------------------------------
+xcy                               # overlay 0.9.0; the whole operating plane
+
+# --- VM guest agents (VOID; ADR-X08) -------------------------------------------------
+# Installed everywhere, enabled only under the matching hypervisor by
+# `xcy vm-guest --apply` (run from xcyos-firstboot). VERIFY-AT-BUILD.
+qemu-ga                           # QEMU/KVM guest agent (clean shutdown, fs freeze)
+spice-vdagent                     # clipboard + display resize under SPICE
+virtualbox-ose-guest              # VirtualBox guest additions (userspace)
+open-vm-tools                     # VMware guest tools
+
+# --- Network + basics ---------------------------------------------------------------
+NetworkManager                    # capital N and M — the actual Void name
+
+# --- Default apps (VOID; xcy apps, ADR-X21) ---------------------------------------
+# The default of every role the desktop needs (xcy_distro::apps ROLES,
+# `listed`); the browser, file manager and mail client are the installer's
+# role picks instead, so "None" installs none. Each role's alternatives are
+# in the offline repository (`xcy apps set ROLE APP --install`).
+mousepad                          # editor role: text files
+imv                               # image role: viewer
+zathura                           # pdf role: reader
+zathura-pdf-mupdf                 # pdf role: the PDF/EPUB backend
+mpv                               # video and audio roles
+xarchiver                         # archive role: zip, tar, 7z
+btop                              # monitor role (terminal)
+pwvucontrol                       # mixer role (Rust, GTK4)
+tumbler                           # thumbnails for file managers
+ffmpegthumbnailer                 # video thumbnails
+
+# --- Theme toolkit glue (VOID; xcy theme, ADR-X22) ----------------------------
+qt6ct                             # Qt 6 apps follow the xcy theme (QT_QPA_PLATFORMTHEME)
+adwaita-icon-theme                # the default cursor theme and fallback icons
+gsettings-desktop-schemas         # GTK colour-scheme, fonts and cursor keys
+dconf                             # the gsettings backend
+
+# --- Capture and help tools (VOID; xcy capture, xcy help, ADR-X23) ------------
+wf-recorder                       # screen recording (xcy capture record)
+tesseract-ocr                     # text from a region (xcy capture ocr)
+tesseract-ocr-eng                 # English OCR data
+zbar                              # QR codes from a region (xcy capture qr)
+libnotify                         # notify-send for capture and update notices
+
+# --- Installer tools (VOID; `xcy install` runs them on the live system) ----------
+gptfdisk                          # sgdisk: GPT partitioning
+ntfs-3g                           # ntfsresize: shrink Windows to make room
+# base services the parity audit found missing (docs/PARITY.md §2-3)
+bluez                             # Bluetooth stack (bluetoothd, bluetoothctl)
+libspa-bluetooth                  # PipeWire's Bluetooth audio (A2DP/HFP codecs); without it no BT headset plays
+rtkit                             # realtime scheduling for PipeWire (D-Bus activated)
+socklog-void                      # system log: socklog-unix + nanoklogd
+chrony                            # time sync (chronyd), offline-safe
+earlyoom                          # memory-pressure guard (ADR-X25)
+power-profiles-daemon             # power profiles (performance / balanced / saver)
+wireless-regdb                    # Wi-Fi regulatory database (5 GHz channels)
+fwupd                             # firmware updates (LVFS)
+espeakup                          # console speech for the ISO speech entry (live.accessibility, ADR-X27)
+brltty                            # Braille displays on the console (live.accessibility, ADR-X27)
+turnstile                         # user services (~/.config/service), runit backend
+nftables                          # host firewall (xcy firewall)
+usbguard                          # USB device allow-list (xcy usb; off until enabled)
+unbound                           # local resolver for encrypted DNS (xcy dns; off until enabled)
+ddcutil                           # external monitor brightness over DDC/CI
+iwd                               # optional Wi-Fi backend (xcy net wifi-backend iwd)
+apparmor                          # profiles for xcy apparmor (off until enabled)
+runit-void-apparmor               # loads the profiles at boot
+plymouth                          # boot splash (bgrt theme, quit by the greeter)
+noto-fonts-ttf                    # text in every script (dejavu alone shows boxes)
+noto-fonts-cjk                    # Chinese, Japanese, Korean
+noto-fonts-emoji                  # colour emoji
+upower                            # battery and power devices for the desktop
+udisks2                           # mounting USB drives without root
+gvfs                              # trash and mounts in file managers
+gvfs-mtp                          # phones and cameras over MTP (its own package on Void)
+gvfs-smb                          # Windows shares under network places
+gvfs-afc                          # iPhones and iPads
+gnome-keyring                     # the secrets store (browsers, Wi-Fi, git)
+sof-firmware                      # laptop audio DSPs (no internal sound without it on many laptops)
+alsa-firmware                     # older sound cards
+alsa-ucm-conf                     # audio routing profiles (speakers, headset jacks)
+ffmpeg                            # video and audio codecs
+gst-plugins-good1                 # GStreamer codecs for apps
+gst-plugins-bad1                  # GStreamer codecs for apps
+gst-libav                         # GStreamer through ffmpeg
+papirus-icon-theme                # icons for apps without their own
+steam-udev-rules                  # controller access: DualSense, Switch Pro, Steam Controller
+parted                            # partprobe: re-read the partition table
+cryptsetup                        # LUKS2 (--luks)
