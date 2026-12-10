@@ -7,7 +7,7 @@ to report a problem and what the project treats as one.
 ## Reporting
 
 Use GitHub's private reporting on this repository: **Security → Report a
-vulnerability** at <https://github.com/xcycx/xcyOS-infra/security/advisories/new>.
+vulnerability** at <https://github.com/xcyOS/infra/security/advisories/new>.
 Please do not open a public issue for something that lets one user of a
 machine become another, or lets a network peer in.
 

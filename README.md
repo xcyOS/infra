@@ -1,4 +1,4 @@
-# xcyOS-infra
+# xcyOS/infra
 
 How an image of [xcyOS](https://os.xcy.cx) is made. xcyOS is a Void Linux
 (glibc, runit, xbps) distribution.
@@ -14,7 +14,7 @@ How an image of [xcyOS](https://os.xcy.cx) is made. xcyOS is a Void Linux
   from, and the SHA-256 of every file.
 
 The package templates, the kernel's among them, are in
-[xcyOS-pkgs](https://github.com/xcycx/xcyOS-pkgs).
+[xcyOS/pkgs](https://github.com/xcyOS/pkgs).
 
 The tree is written by a tool, not by hand: changes made here are
 overwritten by the next export.

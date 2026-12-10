@@ -1,4 +1,4 @@
-xcyOS-infra
+xcyOS/infra
 Copyright (c) 2026, the xcyOS Project
 
 What is in this repository, and under which terms
@@ -22,7 +22,7 @@ What an xcyOS image contains
 ----------------------------
 
 An xcyOS ISO is Void Linux packages, the packages built from the
-templates in xcyOS-pkgs, the `xcy` toolchain as a binary package, and the
+templates in xcyOS/pkgs, the `xcy` toolchain as a binary package, and the
 proprietary NVIDIA driver in the offline repository when the image is
 built with it. Each package's licence is in its metadata:
 `xbps-query -p license PACKAGE`.
