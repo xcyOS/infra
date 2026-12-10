@@ -3,14 +3,14 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `17e01a52c55418f583b99a321e50613dfed16320`
+* source commit: `6a7dc1ffff2915f55f17a52ccff67174f7dc5e71`
 * files: 30
 
 ## SHA-256 of every file
 
 ```text
 6572129f4bcd6a9c5f5b6f1c1c5be9964d9104f7d06fedbef68d7af600adbc4b  LICENSE
-a3d856c0fbaa3ed59271d0cc19fd894fb1d95cff4af4f691360ebcbe0f31b27a  NOTICE
+922d2b65dcf2bd51028fdc9c64b35565d533cd18882316bd024a10d159a647ec  NOTICE
 2bc353dd8d5f65d1762339aedfedbd791df32b801b758389fabf40673e40a35a  README.md
 bf1e0f58d92812bf595f8b2a7261a4eda87b0e748ba9beec44ec604ac59a69e6  SECURITY.md
 e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
