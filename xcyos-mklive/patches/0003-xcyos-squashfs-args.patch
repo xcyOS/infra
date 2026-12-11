@@ -1,0 +1,18 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab, on
+top of 0001 and 0002.
+
+4. XCYOS_SQUASHFS_ARGS: more arguments for mksquashfs. `xcy iso build
+   --lab` sets a low zstd level: a lab image is booted a few dozen times
+   and thrown away, and compressing it at the default level was the
+   longest single step of a lab round. A release build sets nothing and
+   compresses as before.
+
+--- a/mklive.sh
++++ b/mklive.sh
+@@ -448,5 +448,5 @@
+     mkdir -p "$IMAGEDIR/LiveOS"
+
+     "$VOIDHOSTDIR"/usr/bin/mksquashfs "$BUILDDIR/tmp" "$IMAGEDIR/LiveOS/squashfs.img" \
+-        -comp "${SQUASHFS_COMPRESSION}" || die "Failed to generate squashfs image"
++        -comp "${SQUASHFS_COMPRESSION}" ${XCYOS_SQUASHFS_ARGS} || die "Failed to generate squashfs image"
+     chmod 444 "$IMAGEDIR/LiveOS/squashfs.img"

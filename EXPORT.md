@@ -3,8 +3,8 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `e6366f4f67d007d92142562758f6556e81e84c98`
-* files: 30
+* source commit: `5837a04528589ea8372c3982114f84e73d34f810`
+* files: 32
 
 ## SHA-256 of every file
 
@@ -20,8 +20,10 @@ e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 cc1302b18fd57b493adea4235415263f62f982a2d9efe79531012f5a36b8018f  xcyos-mklive/packages.labwc.txt
 ad135b66254690778da7b73dc352a2ba3b7ae0fff779342377f7bd3dd405fcac  xcyos-mklive/packages.mango.txt
 3a1e7421d26b5aef2ec81a7bd8d78aae7144426ebfba45d0621092fc01759e8c  xcyos-mklive/packages.niri.txt
+c17938de78d6d4721eb43b53906b24c8e209c4c11def4e6bd23f3d497ac35dde  xcyos-mklive/packages.xcywm.txt
 ff8b2eb18a3007362bb0d4ba01fe0f744750b30c0e6a52c94f5debd311802f7f  xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
 888cf41fd363fd9e3e77cb5220e1e8db227ddd7da6b252da47ef6eda760bf88b  xcyos-mklive/patches/0002-xcyos-kernel-package.patch
+e462349bcd1829780c1ac1e6b16341af979cc940457270b3e8dc26e6d7c64395  xcyos-mklive/patches/0003-xcyos-squashfs-args.patch
 441e4f765cee82d0c216f9051e2525efbf4e21c78fdfb07cd3661e1c36f50ae5  xcyos-mklive/postsetup.sh
 8360b8105147e1e05e33083157cd9c3165f5d2e1d5c2736dafea134d38948720  xcyos-mklive/rootfs-overlay/etc/issue
 80758f0c44582b815246d214bc8ee5440b5fbcf1d49c6dda8b63041062a20a66  xcyos-mklive/rootfs-overlay/etc/skel/.config/alacritty/alacritty.toml
