@@ -1,7 +1,7 @@
-# packages.xcywm.txt — xcyOS DESKTOP image manifest: xcywm + xcyshell
+# packages.syndr.txt — xcyOS DESKTOP image manifest: syndr + yarro
 #
-# The xcyOS desktop, the one the installer offers first: xcywm (a canvas
-# compositor, runit-native) with xcyshell (bar, launcher, notifications,
+# The xcyOS desktop, the one the installer offers first: syndr (a canvas
+# compositor, runit-native) with yarro (bar, launcher, notifications,
 # settings) and the xcy apps. All four are overlay templates from the
 # xcyOS organisation; everything else is a Void package. The live image
 # still runs labwc (ADR-X24): this list is what the installer installs.
@@ -11,13 +11,13 @@
 # stack IS listed explicitly (the required-set gate checks it).
 
 # --- Compositor session (XCYOS OVERLAY + VOID) -------------------------------------
-xcywm                             # overlay; the canvas compositor
-xcyshell                          # overlay; xcywm's own shell
+syndr                             # overlay; the canvas compositor
+yarro                          # overlay; syndr's own shell
 xcy-apps                          # overlay; files, image viewer, player, screenshots
-xcy-login                         # overlay; the login screen (runs in xcywm; ADR-X53)
-xwayland-satellite                # X11 apps (xcywm has no Xwayland of its own)
+xcy-login                         # overlay; the login screen (runs in syndr; ADR-X53)
+xwayland-satellite                # X11 apps (syndr has no Xwayland of its own)
 hyprlock                          # overlay 0.9.7; ext-session-lock-v1 locker (shared)
-Waybar                            # capital W; the bar until xcyshell covers every part
+Waybar                            # capital W; the bar until yarro covers every part
 
 # --- Seat / session plumbing (VOID) -----------------------------------------------
 seatd                             # session backend fallback
@@ -48,7 +48,7 @@ playerctl
 wlr-randr                         # monitors: xcy display (wlr-output-management, ADR-X26)
 
 # --- Portals (VOID; screencast via xdg-desktop-portal-wlr, chosen by the
-#     xcywm-portals.conf xcyos-defaults installs) -------------------------------------
+#     syndr-portals.conf xcyos-defaults installs) -------------------------------------
 xdg-desktop-portal
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
