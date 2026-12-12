@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `5837a04528589ea8372c3982114f84e73d34f810`
+* source commit: `be4772ae7c2183338b9e39a6120d99310e8d6041`
 * files: 32
 
 ## SHA-256 of every file
@@ -20,7 +20,7 @@ e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 cc1302b18fd57b493adea4235415263f62f982a2d9efe79531012f5a36b8018f  xcyos-mklive/packages.labwc.txt
 ad135b66254690778da7b73dc352a2ba3b7ae0fff779342377f7bd3dd405fcac  xcyos-mklive/packages.mango.txt
 3a1e7421d26b5aef2ec81a7bd8d78aae7144426ebfba45d0621092fc01759e8c  xcyos-mklive/packages.niri.txt
-c17938de78d6d4721eb43b53906b24c8e209c4c11def4e6bd23f3d497ac35dde  xcyos-mklive/packages.xcywm.txt
+7cef1c67fcddfec132592854448c52696067064cb1b297e3f509ae73f9f0e03e  xcyos-mklive/packages.syndr.txt
 ff8b2eb18a3007362bb0d4ba01fe0f744750b30c0e6a52c94f5debd311802f7f  xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
 888cf41fd363fd9e3e77cb5220e1e8db227ddd7da6b252da47ef6eda760bf88b  xcyos-mklive/patches/0002-xcyos-kernel-package.patch
 e462349bcd1829780c1ac1e6b16341af979cc940457270b3e8dc26e6d7c64395  xcyos-mklive/patches/0003-xcyos-squashfs-args.patch
@@ -40,5 +40,5 @@ b434d8b30afc0e9a386f87d1bb9bf77aa94271b09b7746c3757e00388e52ea93  xcyos-mklive/r
 5e0d5eacde894fca674fa1e6923a036489f901c6dd0a24f6f80455aae8ec32f2  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/config
 39447cb9d89bf0df3aaa6f5773a316ddc8f9f072be43e3eab58380f8b6b36dff  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/style.css
 81f97de8f683eea00a770ff600639a659074d99ead7da801b69b64e937908560  xcyos-mklive/rootfs-overlay/usr/share/applications/xcyos-install.desktop
-46f902d1243344b3ca911f91f410fa61d042a2ad0c0b2f07983d5761b65a32b4  TOOLCHAIN.md
+10047a76b4a36bb4c0c390c19498ca254a2fefe0a70f3a5ffd3f5375059ed2ab  TOOLCHAIN.md
 ```

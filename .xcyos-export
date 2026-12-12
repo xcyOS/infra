@@ -11,7 +11,7 @@ xcyos-mklive/packages.hyprland.txt
 xcyos-mklive/packages.labwc.txt
 xcyos-mklive/packages.mango.txt
 xcyos-mklive/packages.niri.txt
-xcyos-mklive/packages.xcywm.txt
+xcyos-mklive/packages.syndr.txt
 xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
 xcyos-mklive/patches/0002-xcyos-kernel-package.patch
 xcyos-mklive/patches/0003-xcyos-squashfs-args.patch
