@@ -3,6 +3,16 @@
 How an image of [xcyOS](https://os.xcy.cx) is made. xcyOS is a Void Linux
 (glibc, runit, xbps) distribution.
 
+xcyOS ships two images, both with labwc as the live session:
+
+* **premier** -- the xcyOS desktop: [syndr](https://github.com/xcyOS/syndr)
+  (compositor) with [yarro](https://github.com/xcyOS/yarro) (shell) behind
+  the [xcy-login](https://github.com/xcyOS/login) greeter;
+* **mainstream** -- niri, Hyprland and mango with their shells.
+
+The package list of each desktop is `xcyos-mklive/packages.<desktop>.txt`;
+an image carries the desktops of its edition and installs them offline.
+
 * `xcyos-mklive/` -- the patches to void-mklive and the files the image
   build adds.
 * `docs/KERNEL.md` -- what the xcyOS kernel is made of and how a new
