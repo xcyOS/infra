@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `43257ea5ce543e7ab01db680690955adbf8c1f43`
+* source commit: `7ba1aef3cbd26eda4709fd87089dcd21abc52e2a`
 * files: 32
 
 ## SHA-256 of every file
@@ -11,7 +11,7 @@ edited by hand, and a change made here is overwritten by the next export.
 ```text
 6572129f4bcd6a9c5f5b6f1c1c5be9964d9104f7d06fedbef68d7af600adbc4b  LICENSE
 470899996b7da9d7f41ce6c9c3b4ba3911fa94cf2f9f6d70e74bb806ff9b7b38  NOTICE
-e31d093d44e624812d0c684fbb5e0743c3e369e1d909b6273dcb267e42397829  README.md
+dd0505acb18acbef8e8dfe0a20436bc4b1c20d2a06c1872e133466b359b944e6  README.md
 e45099c527849b6de33a40a193793216de734cd00251c85134b2121c4a3d0792  SECURITY.md
 e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 21b6f39ab02202a17a2ebbf1029728e4dd0046ef68f9340261115e3022ba48ff  docs/UPSTREAM-MAP.md
