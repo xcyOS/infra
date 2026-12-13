@@ -17,7 +17,7 @@ xcy-apps                          # overlay; files, image viewer, player, screen
 xcy-login                         # overlay; the login screen (runs in syndr; ADR-X53)
 xwayland-satellite                # X11 apps (syndr has no Xwayland of its own)
 hyprlock                          # overlay 0.9.7; ext-session-lock-v1 locker (shared)
-Waybar                            # capital W; the bar until yarro covers every part
+Waybar                            # capital W; the classic fallback bar when yarro is not answering
 
 # --- Seat / session plumbing (VOID) -----------------------------------------------
 seatd                             # session backend fallback
@@ -84,11 +84,9 @@ xcyos-kernel-headers              # DKMS builds the nvidia module against our ke
 gamemode
 MangoHud                          # capital M — the actual Void name
 
-# --- Desktop shell (VOID; ADR-X20: one shell on every desktop, `xcy shell`) ------
-quickshell                        # QML shell toolkit 0.3.2: bar, launcher, notifications, lock, OSD, settings
-qt6-declarative                   # QtQuick and Layouts for the shell's QML
-qt6-wayland                       # the Qt Wayland platform plugin
-qt6-svg                           # SVG icons (quickshell depends on it)
+# --- Desktop shell (VOID; ADR-X55: yarro is syndr's shell, `xcy shell`) -----------
+# yarro comes with xcyos-syndr (overlay); Quickshell stays a choice
+# (`xcy shell use quickshell --install`), not part of this flavor
 cage                              # ADR-X30: kiosk compositor of the optional graphical greeter (xcy greeter use graphical)
 
 # --- xcyOS tooling (XCYOS OVERLAY) ------------------------------------------------
