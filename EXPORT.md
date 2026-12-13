@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `3dc109a13da143cc9609d17c635ba342a07f1044`
+* source commit: `66848e52f1f2a9df84febb7a3eb729dc281342e0`
 * files: 32
 
 ## SHA-256 of every file
@@ -15,7 +15,7 @@ dd0505acb18acbef8e8dfe0a20436bc4b1c20d2a06c1872e133466b359b944e6  README.md
 e45099c527849b6de33a40a193793216de734cd00251c85134b2121c4a3d0792  SECURITY.md
 e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 21b6f39ab02202a17a2ebbf1029728e4dd0046ef68f9340261115e3022ba48ff  docs/UPSTREAM-MAP.md
-8c337daf40b443ec65fc4790802f205bd49094be316af495f660ea274f62fcb9  xcyos-mklive/FORK.md
+b06396fabadb86d0b924b59f13e032e6d855ab391dcacce845b7956283289967  xcyos-mklive/FORK.md
 9f0258d10bf03dd88ab2c68866c07939968485adb31f2d932165ba32d527143a  xcyos-mklive/packages.hyprland.txt
 cc1302b18fd57b493adea4235415263f62f982a2d9efe79531012f5a36b8018f  xcyos-mklive/packages.labwc.txt
 ad135b66254690778da7b73dc352a2ba3b7ae0fff779342377f7bd3dd405fcac  xcyos-mklive/packages.mango.txt

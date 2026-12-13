@@ -7,12 +7,15 @@ require editing the fork. All items verified against void-mklive master on
 2026-11-26 (pass 3; version file "0.26"; upstream renamed
 build-x86-images.sh -> mkiso.sh and mknetdir.sh -> mknet.sh in 2025).
 
-## Pinned base and the xcyOS patch (2026-12-05)
+## Pinned base and the xcyOS patches (2026-12-05)
 
 The fork is void-mklive **3aa194bdea9c83de0b5d78fb889a88f000a44fab**
 (2026-09-09), the commit Ryoku pins. Apply
-`patches/0001-xcyos-label-and-offline-repo.patch` and
-`patches/0002-xcyos-kernel-package.patch` (applied in that order; 0002 lets
+`patches/0001-xcyos-label-and-offline-repo.patch`,
+`patches/0002-xcyos-kernel-package.patch` and
+`patches/0003-xcyos-squashfs-args.patch` (in that order; `xcy iso
+prepare` does it; 0003 adds `XCYOS_SQUASHFS_ARGS`, which `--lab` sets to a
+low zstd level; 0002 lets
 `-v xcyos-kernel[-flavor]` through, ignores `linux` and `linux-headers`, and
 maps KERNELVERSION to the module directory name) (generated against that
 commit and dry-run tested). It renames the label to `XCYOS_LIVE` in the GRUB
@@ -92,13 +95,14 @@ Their mklive.sh fork is ~106 lines of pure bug fixes — all worth porting:
   xz at ~10-15% larger squashfs; upstream ships xz. zstd is de-facto
   supported (passed raw to `mksquashfs -comp`) though undocumented.
 
-## v7: the flavor manifests (ADR-055)
+## The live desktops' manifests (ADR-055, ADR-X24, ADR-X56)
 
-The fork carries TWO package manifests: `packages.hyprland.txt` (the
-reference desktop) and `packages.niri.txt` (the Rust desktop).
-`xcy iso build --flavor hyprland|niri|dual` picks the set (dual = the
-loader-computed deduplicated union) and seeds the image's
-/etc/xcyos/session.conf accordingly. The rootfs-overlay ships BOTH
+The fork carries one package manifest per live desktop:
+`packages.labwc.txt`, `packages.syndr.txt`, `packages.niri.txt`,
+`packages.hyprland.txt` and `packages.mango.txt`.
+`xcy iso build --live labwc|syndr|niri|hyprland|mango` picks the live
+session (labwc unless asked; the edition must carry it) and seeds the
+image's /etc/xcyos/session.conf accordingly. The rootfs-overlay ships BOTH
 compositor skel configs on every flavor (4 KiB of KDL/Lua is cheaper
 than a flavor-dependent critical path — the postsetup session-path gate
 checks both).
