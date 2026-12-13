@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `0ad9a9f3aff848675663bb7f4ba820725ae0854c`
+* source commit: `43257ea5ce543e7ab01db680690955adbf8c1f43`
 * files: 32
 
 ## SHA-256 of every file
@@ -40,5 +40,5 @@ b434d8b30afc0e9a386f87d1bb9bf77aa94271b09b7746c3757e00388e52ea93  xcyos-mklive/r
 5e0d5eacde894fca674fa1e6923a036489f901c6dd0a24f6f80455aae8ec32f2  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/config
 39447cb9d89bf0df3aaa6f5773a316ddc8f9f072be43e3eab58380f8b6b36dff  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/style.css
 81f97de8f683eea00a770ff600639a659074d99ead7da801b69b64e937908560  xcyos-mklive/rootfs-overlay/usr/share/applications/xcyos-install.desktop
-76f01b2eb373b914ef83f6bf33a2b2ba8300214d79912520cc0757c77383cdcd  TOOLCHAIN.md
+d30fc196d404f7d178e00a4dbe6f23b1fb03d6bb13daaf146c7ab8d752c07cbb  TOOLCHAIN.md
 ```
