@@ -93,4 +93,4 @@ xcy-sysmaint — the system-maintenance applets (v7).
 
 xcy-tui — full-screen terminal programs without a dependency tree.
 
-22 crates, 321 source files.
+22 crates, 322 source files.
