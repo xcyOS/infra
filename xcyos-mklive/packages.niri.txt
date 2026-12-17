@@ -109,7 +109,11 @@ NetworkManager                    # capital N and M — the actual Void name
 # `listed`); the browser, file manager and mail client are the installer's
 # role picks instead, so "None" installs none. Each role's alternatives are
 # in the offline repository (`xcy apps set ROLE APP --install`).
-foot                              # terminal role default (`xcy term` chain: foot, alacritty, kitty)
+kitty                             # terminal role default (`xcy term`: kitty, ghostty, foot, ...)
+kitty-terminfo                    # kitty over ssh and in sudo
+kitty-shell-integration           # prompt marks, cwd for new windows
+fastfetch                         # system summary in the terminal (xcyOS logo: /etc/xdg/fastfetch)
+foot                              # GL-less terminal: the software-rendering fallback (ADR-X24)
 mousepad                          # editor role: text files
 imv                               # image role: viewer
 zathura                           # pdf role: reader

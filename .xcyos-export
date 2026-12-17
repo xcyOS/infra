@@ -21,6 +21,7 @@ xcyos-mklive/rootfs-overlay/etc/skel/.config/alacritty/alacritty.toml
 xcyos-mklive/rootfs-overlay/etc/skel/.config/dunst/dunstrc
 xcyos-mklive/rootfs-overlay/etc/skel/.config/foot/foot.ini
 xcyos-mklive/rootfs-overlay/etc/skel/.config/fuzzel/fuzzel.ini
+xcyos-mklive/rootfs-overlay/etc/skel/.config/ghostty/config
 xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hypridle.conf
 xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprland.lua
 xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprlock.conf
@@ -30,4 +31,5 @@ xcyos-mklive/rootfs-overlay/etc/skel/.config/mango/config.conf
 xcyos-mklive/rootfs-overlay/etc/skel/.config/niri/config.kdl
 xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/config
 xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/style.css
+xcyos-mklive/rootfs-overlay/etc/xdg/fastfetch/config.jsonc
 xcyos-mklive/rootfs-overlay/usr/share/applications/xcyos-install.desktop

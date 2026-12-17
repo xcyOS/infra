@@ -40,7 +40,11 @@ pulseaudio-utils                  # pactl / pw-* tooling
 
 # --- Desktop utilities (VOID; names verified via xq-api, pass 3) ------------------
 Waybar                            # capital W — the actual Void package name
-foot
+kitty                             # terminal role default (`xcy term`: kitty, ghostty, foot, ...)
+kitty-terminfo                    # kitty over ssh and in sudo
+kitty-shell-integration           # prompt marks, cwd for new windows
+fastfetch                         # system summary in the terminal (xcyOS logo: /etc/xdg/fastfetch)
+foot                              # GL-less terminal: the software-rendering fallback (ADR-X24)
 fuzzel
 dunst
 grim
