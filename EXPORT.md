@@ -3,8 +3,8 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `d3250b217783341151528d62bcc9c880206a3c26`
-* files: 32
+* source commit: `a43523b6f0f5f48418058001948325f6c3a44598`
+* files: 34
 
 ## SHA-256 of every file
 
@@ -16,11 +16,11 @@ e45099c527849b6de33a40a193793216de734cd00251c85134b2121c4a3d0792  SECURITY.md
 e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 21b6f39ab02202a17a2ebbf1029728e4dd0046ef68f9340261115e3022ba48ff  docs/UPSTREAM-MAP.md
 b06396fabadb86d0b924b59f13e032e6d855ab391dcacce845b7956283289967  xcyos-mklive/FORK.md
-9f0258d10bf03dd88ab2c68866c07939968485adb31f2d932165ba32d527143a  xcyos-mklive/packages.hyprland.txt
-cc1302b18fd57b493adea4235415263f62f982a2d9efe79531012f5a36b8018f  xcyos-mklive/packages.labwc.txt
-ad135b66254690778da7b73dc352a2ba3b7ae0fff779342377f7bd3dd405fcac  xcyos-mklive/packages.mango.txt
-3a1e7421d26b5aef2ec81a7bd8d78aae7144426ebfba45d0621092fc01759e8c  xcyos-mklive/packages.niri.txt
-b071d0a6c8c54d5e4d36f2dfe1b987637d78877d56c651a889f8c9f417bc8444  xcyos-mklive/packages.syndr.txt
+b1ef04731759ace2022c2081831ea77b963bf8cd55390f4ca4be449cdad4f69a  xcyos-mklive/packages.hyprland.txt
+510584f68a6b693f69d0d5b32c4e65e18963191dae0fede2b39e5e7a2c34f792  xcyos-mklive/packages.labwc.txt
+7ece9c6b3746264ccaa41153e7485a785ec7cf83e9dbdb9d75731bc0a5a5d5a0  xcyos-mklive/packages.mango.txt
+89601c2a05a60a87715cc544e7823b59f8d8c6b0b84d82d5d132dca05f437a9c  xcyos-mklive/packages.niri.txt
+b0cdad31968df51e0c9bb6aa09a8739d30cfa2b4e9d5b0d390806c6e57fe5e9a  xcyos-mklive/packages.syndr.txt
 ff8b2eb18a3007362bb0d4ba01fe0f744750b30c0e6a52c94f5debd311802f7f  xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
 888cf41fd363fd9e3e77cb5220e1e8db227ddd7da6b252da47ef6eda760bf88b  xcyos-mklive/patches/0002-xcyos-kernel-package.patch
 e462349bcd1829780c1ac1e6b16341af979cc940457270b3e8dc26e6d7c64395  xcyos-mklive/patches/0003-xcyos-squashfs-args.patch
@@ -30,6 +30,7 @@ e462349bcd1829780c1ac1e6b16341af979cc940457270b3e8dc26e6d7c64395  xcyos-mklive/p
 0ec15394d0330f0de33b0f01a023921dcec28e286407c753842c3e2430ec85ca  xcyos-mklive/rootfs-overlay/etc/skel/.config/dunst/dunstrc
 4d82377d95bf1348fe988f52d2ff17b9ae71bd6d40b2ab32bcbacfbe7b1df1e3  xcyos-mklive/rootfs-overlay/etc/skel/.config/foot/foot.ini
 443fe6a13d373baffa51c637b902f85af832bbe8b3cb0bbd9011b5fac9f587ac  xcyos-mklive/rootfs-overlay/etc/skel/.config/fuzzel/fuzzel.ini
+212d3c258a054c5b800fb4691b9531d1971d957df02c399894883476b8102937  xcyos-mklive/rootfs-overlay/etc/skel/.config/ghostty/config
 bb6aa7956d230b0439fa286b50e4565609de65bc3a650bb7385023ec3bb3d85a  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hypridle.conf
 28e7e82cef1f7c14042e52e95590fe2b543aec93b4bf4fe72f7e86117acc3415  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprland.lua
 7e654de643e1ceab04549714075114c5065c500dfa6aac0c3e3a0de8c35b552b  xcyos-mklive/rootfs-overlay/etc/skel/.config/hypr/hyprlock.conf
@@ -39,6 +40,7 @@ b581c0bd070f059a361c6e77516d27330cab64bc5c3eec49cbb3d36d99ad0dc2  xcyos-mklive/r
 b434d8b30afc0e9a386f87d1bb9bf77aa94271b09b7746c3757e00388e52ea93  xcyos-mklive/rootfs-overlay/etc/skel/.config/niri/config.kdl
 5e0d5eacde894fca674fa1e6923a036489f901c6dd0a24f6f80455aae8ec32f2  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/config
 39447cb9d89bf0df3aaa6f5773a316ddc8f9f072be43e3eab58380f8b6b36dff  xcyos-mklive/rootfs-overlay/etc/skel/.config/waybar/style.css
+bbafc468be7971c0aa4c2c503f326fdb1be658d94884b4d039ffe31e6d991f93  xcyos-mklive/rootfs-overlay/etc/xdg/fastfetch/config.jsonc
 81f97de8f683eea00a770ff600639a659074d99ead7da801b69b64e937908560  xcyos-mklive/rootfs-overlay/usr/share/applications/xcyos-install.desktop
 cea3d6bdaca84a9fa97876e8aa8a30fcb010fac459971f7ceeaf2b8ef487485a  TOOLCHAIN.md
 ```

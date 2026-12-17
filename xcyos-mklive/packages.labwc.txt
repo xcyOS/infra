@@ -32,7 +32,11 @@ pulseaudio-utils
 
 # --- Session companions (VOID; verified names) ------------------------------------
 fuzzel                            # xcy menu's dmenu flow (layer-shell)
-foot                              # terminal (shared with the Hyprland flavor)
+kitty                             # terminal role default (`xcy term`: kitty, ghostty, foot, ...)
+kitty-terminfo                    # kitty over ssh and in sudo
+kitty-shell-integration           # prompt marks, cwd for new windows
+fastfetch                         # system summary in the terminal (xcyOS logo: /etc/xdg/fastfetch)
+foot                              # GL-less terminal: the software-rendering fallback (ADR-X24)
 swayidle                          # idle daemon (C — tracked in RUST-TIERS.md)
 swaybg                            # wallpaper (C — tracked)
 dunst                             # notifications (shared with the hypr flavor)

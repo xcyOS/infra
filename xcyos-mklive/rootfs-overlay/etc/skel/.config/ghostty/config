@@ -1,0 +1,6 @@
+# xcyOS reference Ghostty config (live ISO + installed default).
+# Colours: xcy-theme, written by `xcy theme set` next to this file.
+config-file = ?xcy-theme
+font-family = DejaVu Sans Mono
+font-size = 10
+background-opacity = 0.95
