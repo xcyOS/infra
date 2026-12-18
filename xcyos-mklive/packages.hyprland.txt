@@ -97,6 +97,7 @@ cage                              # ADR-X30: kiosk compositor of the optional gr
 
 # --- xcyOS tooling (XCYOS OVERLAY) -----------------------------------------------
 xcy                               # overlay 0.9.0; the whole operating plane
+claude-desktop-xcyos              # overlay; the Claude Desktop builder and the measurement suite (/usr/share/xcyos/perf, ADR-X68)
                                   # (doctor/audit/firstboot/menu/theme/migrate/
                                   # config/svc + the session/zram/hook applets)
                                   # works straight from the live session

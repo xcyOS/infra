@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `2147c675c88405df7418b218c07e60c3aee5d6a8`
+* source commit: `5bd95098062aec1d8a4a5f73fb9010d0c490c716`
 * files: 34
 
 ## SHA-256 of every file
@@ -16,11 +16,11 @@ e45099c527849b6de33a40a193793216de734cd00251c85134b2121c4a3d0792  SECURITY.md
 e27d85a18a7c7eff9780ba078fd9a1841f047c2ec5f2401b8fa63cd2142a9945  docs/KERNEL.md
 21b6f39ab02202a17a2ebbf1029728e4dd0046ef68f9340261115e3022ba48ff  docs/UPSTREAM-MAP.md
 b06396fabadb86d0b924b59f13e032e6d855ab391dcacce845b7956283289967  xcyos-mklive/FORK.md
-b1ef04731759ace2022c2081831ea77b963bf8cd55390f4ca4be449cdad4f69a  xcyos-mklive/packages.hyprland.txt
-510584f68a6b693f69d0d5b32c4e65e18963191dae0fede2b39e5e7a2c34f792  xcyos-mklive/packages.labwc.txt
-7ece9c6b3746264ccaa41153e7485a785ec7cf83e9dbdb9d75731bc0a5a5d5a0  xcyos-mklive/packages.mango.txt
-89601c2a05a60a87715cc544e7823b59f8d8c6b0b84d82d5d132dca05f437a9c  xcyos-mklive/packages.niri.txt
-b0cdad31968df51e0c9bb6aa09a8739d30cfa2b4e9d5b0d390806c6e57fe5e9a  xcyos-mklive/packages.syndr.txt
+d1f1a415a3922c5536d683d447f2df34b2a5403ff51036decc40b4b3bf268a6c  xcyos-mklive/packages.hyprland.txt
+5c2bc537a9e4cff3b225516f37829eac38a8da38037745367af7ca31cec1f6e4  xcyos-mklive/packages.labwc.txt
+9a72598775a0e0ff7674d680ea2d76fb3b2de170644c0353e173270b7b517bab  xcyos-mklive/packages.mango.txt
+e49b5534988e8e8fe4e714dbc1ca27d4f18ccb648884441445bb96dfc84f4f5a  xcyos-mklive/packages.niri.txt
+eb7ef37ff3cc474a664a6675d29961e19235e1b8d1928f2d9a6bb162545701e4  xcyos-mklive/packages.syndr.txt
 ff8b2eb18a3007362bb0d4ba01fe0f744750b30c0e6a52c94f5debd311802f7f  xcyos-mklive/patches/0001-xcyos-label-and-offline-repo.patch
 888cf41fd363fd9e3e77cb5220e1e8db227ddd7da6b252da47ef6eda760bf88b  xcyos-mklive/patches/0002-xcyos-kernel-package.patch
 e462349bcd1829780c1ac1e6b16341af979cc940457270b3e8dc26e6d7c64395  xcyos-mklive/patches/0003-xcyos-squashfs-args.patch
