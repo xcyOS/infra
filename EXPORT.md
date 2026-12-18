@@ -3,7 +3,7 @@
 This repository is written by `xcy export` from the xcyOS source tree; it is not
 edited by hand, and a change made here is overwritten by the next export.
 
-* source commit: `5bd95098062aec1d8a4a5f73fb9010d0c490c716`
+* source commit: `0f9080d59e9da1fcf015fe09ac042600043557ea`
 * files: 34
 
 ## SHA-256 of every file
