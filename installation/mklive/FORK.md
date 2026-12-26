@@ -51,9 +51,9 @@ Audit every file mklive injects.
 
 * **`mkiso.sh` flavor lists**: bypassed; `oxcy iso build` is our flavor
   wrapper, the extension point upstream documents.
-* **`installer.sh`** — the dialog TUI remains available on the ISO for
-  classic Void-style installs; `oxcy install` (and `--guided`) is the
-  xcyOS path, the one that sets up btrfs, Limine, snapper and LUKS.
+* **`installer.sh`** — only `mkiso.sh` puts Void's dialog installer into an
+  image, so ours carry none: `oxcy install` (and `--guided`) is the one
+  installer, which sets up btrfs, Limine, snapper and LUKS.
 * **dracut modules** — `vmklive`, `autoinstaller`, `netmenu` stay pristine
   (the online image leaves `autoinstaller` out, patch 0006):
   `live.autologin` (our session entry) and `root=live:` handling are exactly
