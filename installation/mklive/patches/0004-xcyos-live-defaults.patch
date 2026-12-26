@@ -1,0 +1,53 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab, on
+top of 0001 to 0003.
+
+5. Live defaults: the live system is named oxcy-live and its users'
+   password is oxcy, not Void's void-live and voidlinux; the sudoers
+   and polkit files the live user gets carry the same name (licence audit
+   F23: no Void name on what boots as xcyOS). The live user stays anon
+   (live.user= overrides it), autologin is unchanged.
+
+--- a/dracut/vmklive/adduser.sh
++++ b/dracut/vmklive/adduser.sh
+@@ -6,7 +6,7 @@ if ! type getarg >/dev/null 2>&1 && ! type getargbool >/dev/null 2>&1; then
+     . /lib/dracut-lib.sh
+ fi
+ 
+-echo void-live > ${NEWROOT}/etc/hostname
++echo oxcy-live > ${NEWROOT}/etc/hostname
+ 
+ USERNAME=$(getarg live.user)
+ USERSHELL=$(getarg live.shell)
+@@ -27,18 +27,18 @@ fi
+ chroot ${NEWROOT} useradd -m -c $USERNAME -G audio,video,wheel -s $USERSHELL $USERNAME
+ chroot ${NEWROOT} passwd -d $USERNAME >/dev/null 2>&1
+ 
+-# Setup default root/user password (voidlinux).
+-chroot ${NEWROOT} sh -c 'echo "root:voidlinux" | chpasswd -c SHA512'
+-chroot ${NEWROOT} sh -c "echo "$USERNAME:voidlinux" | chpasswd -c SHA512"
++# Setup default root/user password (oxcy).
++chroot ${NEWROOT} sh -c 'echo "root:oxcy" | chpasswd -c SHA512'
++chroot ${NEWROOT} sh -c "echo "$USERNAME:oxcy" | chpasswd -c SHA512"
+ 
+ # Enable sudo permission by default.
+ if [ -f ${NEWROOT}/etc/sudoers ]; then
+-    echo "${USERNAME} ALL=(ALL:ALL) NOPASSWD: ALL" > "${NEWROOT}/etc/sudoers.d/99-void-live"
++    echo "${USERNAME} ALL=(ALL:ALL) NOPASSWD: ALL" > "${NEWROOT}/etc/sudoers.d/99-xcyos-live"
+ fi
+ 
+ if [ -d ${NEWROOT}/etc/polkit-1 ]; then
+     # If polkit is installed allow users in the wheel group to run anything.
+-    cat > ${NEWROOT}/etc/polkit-1/rules.d/void-live.rules <<_EOF
++    cat > ${NEWROOT}/etc/polkit-1/rules.d/oxcy-live.rules <<_EOF
+ polkit.addAdminRule(function(action, subject) {
+     return ["unix-group:wheel"];
+ });
+@@ -49,7 +49,7 @@ polkit.addRule(function(action, subject) {
+     }
+ });
+ _EOF
+-    chroot ${NEWROOT} chown polkitd:polkitd /etc/polkit-1/rules.d/void-live.rules
++    chroot ${NEWROOT} chown polkitd:polkitd /etc/polkit-1/rules.d/oxcy-live.rules
+ fi
+ 
+ if getargbool 0 live.autologin; then

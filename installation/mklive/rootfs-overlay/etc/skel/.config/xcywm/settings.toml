@@ -1,0 +1,9 @@
+# Written by xcywm's settings interface (`xcywm msg settings`, the shell
+# settings app). Values here override config.toml. Edit config.toml for your
+# own settings; delete a line here (or this file) to undo the app's change.
+#
+# The live medium only: Super+I opens the installer. `oxcy install`
+# leaves this file out of the installed system's skel.
+
+[keybindings]
+"mod+i" = "exec oxcy term -- sudo oxcy install --tui"

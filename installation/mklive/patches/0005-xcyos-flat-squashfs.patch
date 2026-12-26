@@ -1,0 +1,42 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab, on
+top of 0001 to 0004.
+
+6. The squashfs holds the system itself, not an ext3 image of it.
+   dracut's dmsquash-live mounts a squashfs with /usr at its top as the
+   lower layer of the overlay. The ext3 layer cached every page twice in
+   the live session (once as the image's, once as the file's), needed a
+   scratch image twice the size of the system on the build host, and
+   refused to boot read-only when its journal was dirty.
+
+Apply after 0004: patch -d void-mklive -p1 < 0005-xcyos-flat-squashfs.patch
+
+--- a/mklive.sh
++++ b/mklive.sh
+@@ -435,24 +435,14 @@
+ generate_squashfs() {
+     umount_pseudofs || exit 1
+ 
+-    # Find out required size for the rootfs and create an rootfs image off it.
+-    ROOTFS_SIZE=$(du --apparent-size -sm "$ROOTFS"|awk '{print $1}')
+-    mkdir -p "$BUILDDIR/tmp/LiveOS"
+-    truncate -s "$((ROOTFS_SIZE+ROOTFS_SIZE))M" \
+-	    "$BUILDDIR"/tmp/LiveOS/rootfs.img >/dev/null 2>&1
+-    mkdir -p "$BUILDDIR/tmp-rootfs"
+-    mkfs.ext3 -F -m1 "$BUILDDIR/tmp/LiveOS/rootfs.img" >/dev/null 2>&1
+-    mount -o loop "$BUILDDIR/tmp/LiveOS/rootfs.img" "$BUILDDIR/tmp-rootfs"
+-    cp -a "$ROOTFS"/* "$BUILDDIR"/tmp-rootfs/
+-    umount -f "$BUILDDIR/tmp-rootfs"
+     mkdir -p "$IMAGEDIR/LiveOS"
+ 
+-    "$VOIDHOSTDIR"/usr/bin/mksquashfs "$BUILDDIR/tmp" "$IMAGEDIR/LiveOS/squashfs.img" \
++    "$VOIDHOSTDIR"/usr/bin/mksquashfs "$ROOTFS" "$IMAGEDIR/LiveOS/squashfs.img" \
+         -comp "${SQUASHFS_COMPRESSION}" ${XCYOS_SQUASHFS_ARGS} || die "Failed to generate squashfs image"
+     chmod 444 "$IMAGEDIR/LiveOS/squashfs.img"
+ 
+-    # Remove rootfs and temporary dirs, we don't need them anymore.
+-    rm -rf "$ROOTFS" "$BUILDDIR/tmp-rootfs" "$BUILDDIR/tmp"
++    # Remove rootfs, we don't need it anymore.
++    rm -rf "$ROOTFS"
+ }
+ 
+ generate_iso_image() {

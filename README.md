@@ -1,7 +1,40 @@
-# xcyOS/infra
+# xcyOS image builder
 
-A read-only copy of the tool that builds the xcyOS image will be published
-here. It is not here yet.
+How the xcyOS live image is made: the patches to void-mklive, the package list
+of the image and the files added to the live system.
 
-The files that used to be on this branch belonged to an earlier version of
-the system. They remain in this repository's history.
+This repository is a copy. It is written from the xcyOS source tree by
+`oxcy export`, `.oxcy-commit` names the commit, and `SHA256SUMS` lists every file.
+A change made here is lost at the next export.
+
+| Path | What |
+|---|---|
+| `installation/mklive/patches/` | the patches to void-mklive, applied in order |
+| `installation/mklive/packages.xcywm.txt` | the packages of the live system |
+| `installation/mklive/rootfs-overlay/` | the files added to it |
+| `installation/mklive/FORK.md` | the pinned void-mklive commit, and why each change is there |
+| `system/srcpkgs/oxcy-keyring/files/oxcy.plist` | the public key of the xcyOS packages |
+
+## Build an image
+
+The xcyOS packages are not published yet, so these steps work only after the
+first release.
+
+You need a Void Linux machine with root, `git`, and the packages `oxcy` and
+`limine` from the xcyOS repository. In a clone of this repository:
+
+```sh
+oxcy iso prepare          # clones void-mklive, applies the patches, trusts the key
+export XCYOS_REPO_URL=https://github.com/xcyOS/pkgs/releases/download/stable
+sudo -E oxcy iso build
+```
+
+That makes a live image that installs over the network. An image that installs
+without one carries its own signed repository, so it needs a signing key of
+yours: `oxcy iso offline-repo --help`.
+
+## Licence
+
+BSD-2-Clause, like void-mklive (Juan Romero Pardines and contributors); see
+`LICENSE`. The `oxcy` program is GPL-3.0-or-later, and every package on an image
+keeps its own licence.

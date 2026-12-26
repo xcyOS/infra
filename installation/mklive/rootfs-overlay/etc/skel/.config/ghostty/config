@@ -1,0 +1,6 @@
+# xcyOS reference Ghostty config (live ISO + installed default).
+# Colours: oxcy-defaults' terminal palette; keys below this line override it.
+config-file = ?/usr/share/xcyos/terminal/ghostty
+font-family = DejaVu Sans Mono
+font-size = 10
+background-opacity = 0.95
