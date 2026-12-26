@@ -22,9 +22,6 @@ A change made here is lost at the next export.
 
 ## Build an image
 
-The xcyOS packages are not published yet, so these steps work only after the
-first release.
-
 You need a Void Linux machine with root, `git`, the package `oxcy` from the
 xcyOS repository and `limine` from Void's own. In a clone of this repository:
 
