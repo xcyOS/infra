@@ -24,8 +24,7 @@ no change for it.
 
 ## The branding checklist
 
-Audit every file mklive injects: another Void derivative's ISO still says
-"Welcome to the Void Linux Live system" from `data/issue`.
+Audit every file mklive injects.
 
 | # | What | Where | Change |
 |---|------|-------|--------|
@@ -93,5 +92,5 @@ Audit every file mklive injects: another Void derivative's ISO still says
 
 ## The live desktop's manifest (ADR-055, ADR-X56, ADR-X78)
 
-The fork carries one package manifest, `packages.xcywm.txt` (ADR-X72
-dropped the other desktops, ADR-X78 labwc).
+`packages.xcywm.txt` is the full image's package manifest, `packages.online.txt` the
+small one's (ADR-X105).

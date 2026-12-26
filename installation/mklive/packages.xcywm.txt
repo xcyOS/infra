@@ -120,7 +120,7 @@ adwaita-icon-theme                # the default cursor theme and fallback icons
 gsettings-desktop-schemas         # GTK colour-scheme, fonts and cursor keys
 dconf                             # the gsettings backend
 
-# --- Capture and help tools (VOID; xcyshot, oxcy help, ADR-X23) -----------------
+# --- Capture and help tools (VOID; xcyshot, oxcy help) -----------------
 wf-recorder                       # screen recording (xcyshot)
 tesseract-ocr                     # text from a region (xcyshot)
 tesseract-ocr-eng                 # English OCR data
