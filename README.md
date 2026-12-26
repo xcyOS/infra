@@ -14,7 +14,8 @@ A change made here is lost at the next export.
 | Path | What |
 |---|---|
 | `installation/mklive/patches/` | the patches to void-mklive, applied in order |
-| `installation/mklive/packages.xcywm.txt` | the packages of the live system |
+| `installation/mklive/packages.xcywm.txt` | the packages of the full image's live system |
+| `installation/mklive/packages.online.txt` | the packages of the small one, which downloads the rest |
 | `installation/mklive/rootfs-overlay/` | the files added to it |
 | `installation/mklive/FORK.md` | the pinned void-mklive commit, and why each change is there |
 | `system/srcpkgs/oxcy-keyring/files/oxcy.plist` | the public key of the xcyOS packages |
@@ -24,21 +25,26 @@ A change made here is lost at the next export.
 The xcyOS packages are not published yet, so these steps work only after the
 first release.
 
-You need a Void Linux machine with root, `git`, and the packages `oxcy` and
-`limine` from the xcyOS repository. In a clone of this repository:
+You need a Void Linux machine with root, `git`, the package `oxcy` from the
+xcyOS repository and `limine` from Void's own. In a clone of this repository:
 
 ```sh
 oxcy iso prepare          # clones void-mklive, applies the patches, trusts the key
 export XCYOS_REPO_URL=https://github.com/xcyOS/pkgs/releases/download/stable
-sudo -E oxcy iso build
+sudo -E oxcy iso build --online
 ```
 
-That makes a live image that installs over the network. An image that installs
-without one carries its own signed repository, so it needs a signing key of
-yours: `oxcy iso offline-repo --help`.
+That makes the small image, whose installer downloads the system. The full image
+installs without a network and carries its own signed repository, so it needs a
+signing key of yours: `oxcy iso offline-repo --help`, then `oxcy iso build
+--offline-repo DIR`.
 
 ## Licence
 
-BSD-2-Clause, like void-mklive (Juan Romero Pardines and contributors); see
-`LICENSE`. The `oxcy` program is GPL-3.0-or-later, and every package on an image
-keeps its own licence.
+The image builder (`installation/mklive/`) and the key's file are BSD-2-Clause,
+like void-mklive (Juan Romero Pardines and contributors); see `LICENSE`. This
+page and the drawings in `assets/` are
+[GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html); the letters in
+the drawings are outlines of the fonts Geist, Geist Mono and Doto (OFL-1.1). The
+`oxcy` program is GPL-3.0-or-later, and every package on an image keeps its own
+licence.

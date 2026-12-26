@@ -1,6 +1,6 @@
-# packages.xcywm.txt — xcyOS DESKTOP image manifest: xcywm + xcysh
+# packages.xcywm.txt — the image manifest of the oxcyde desktop: xcywm + xcysh
 #
-# The xcyOS desktop, the one the installer offers first: xcywm (a canvas
+# The oxcyde desktop, the one the installer offers first: xcywm (a canvas
 # compositor, runit-native) with xcysh (bar, launcher, notifications,
 # settings) and the oxcy apps. All four are overlay templates from the
 # xcyOS organisation; everything else is a Void package. This list is
@@ -132,6 +132,7 @@ gptfdisk                          # sgdisk: GPT partitioning
 ntfs-3g                           # ntfsresize: shrink Windows to make room
 # base services the parity audit found missing (docs/xcyos/PARITY.md §2-3)
 bluez                             # Bluetooth stack (bluetoothd, bluetoothctl)
+broadcom-bt-firmware              # Bluetooth of laptops with a Broadcom chip
 libspa-bluetooth                  # PipeWire's Bluetooth audio (A2DP/HFP codecs); without it no BT headset plays
 rtkit                             # realtime scheduling for PipeWire (D-Bus activated)
 socklog-void                      # system log: socklog-unix + nanoklogd

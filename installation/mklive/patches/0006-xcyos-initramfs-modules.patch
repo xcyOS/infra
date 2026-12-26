@@ -1,0 +1,17 @@
+xcyOS fork of void-mklive 3aa194bdea9c83de0b5d78fb889a88f000a44fab, on
+top of 0001 to 0005.
+
+7. XCYOS_INITRAMFS_MODULES: which dracut modules the initramfs is made
+   with. The online image leaves out `autoinstaller`: xcyOS has its own
+   installer, and that module alone brings NetworkManager and every
+   network driver into an initramfs that only has to find its medium.
+
+--- a/mklive.sh
++++ b/mklive.sh
+@@ -222,5 +222,5 @@
+     chroot "$ROOTFS" env -i PATH="/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin" \
+         /usr/bin/dracut -N --"${INITRAMFS_COMPRESSION}" \
+-        --add-drivers "ahci" --force-add "vmklive autoinstaller" --omit systemd "/boot/initrd" $KERNELVERSION
++        --add-drivers "ahci" --force-add "${XCYOS_INITRAMFS_MODULES:-vmklive autoinstaller}" --omit systemd "/boot/initrd" $KERNELVERSION
+     [ $? -ne 0 ] && die "Failed to generate the initramfs"
+ 

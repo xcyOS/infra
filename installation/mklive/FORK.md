@@ -17,6 +17,7 @@ order, and `oxcy iso build` refuses to run on an unpatched fork:
 | `0003-xcyos-squashfs-args.patch` | `XCYOS_SQUASHFS_ARGS`, which `--lab` sets to a low zstd level |
 | `0004-xcyos-live-defaults.patch` | the live system is `oxcy-live` with the password `oxcy` |
 | `0005-xcyos-flat-squashfs.patch` | squashes the system itself instead of an ext3 image of it |
+| `0006-xcyos-initramfs-modules.patch` | `XCYOS_INITRAMFS_MODULES`: the online image leaves the `autoinstaller` module out of its initramfs |
 
 `oxcy iso build` applies the Limine layout after mklive (pass 2), so mklive needs
 no change for it.
@@ -32,7 +33,7 @@ Audit every file mklive injects: another Void derivative's ISO still says
 | 2 | ISO volume id + boot label | `mklive.sh` (`-volid` and the GRUB `CDLABEL=` entry) | Done by `patches/0001` for the pinned commit, where these are the only two occurrences. The Limine config xcyOS writes in pass 2 uses `XCYOS_LIVE` too. |
 | 3 | Boot message | `data/issue` | xcyOS ASCII + login hint (`anon` / `oxcy` on the live session — the credentials live in `dracut/vmklive/adduser.sh`). `data/motd` is copied only if present (upstream ships none) — add one for a branded motd. |
 | 4 | Splash | `data/splash.png` | Optional. Can also be overridden WITHOUT forking via the `SPLASH_IMAGE` env var (there is no splash CLI flag in mklive.sh — only mknet.sh has one). |
-| 5 | Live defaults | `dracut/vmklive/adduser.sh` | Done by `patches/0004`: hostname `oxcy-live`, password `oxcy` (root and the live user), sudoers/polkit files `oxcy-live`; the live user stays `anon`. Optional: add `seat` group membership there if the seatd-group session path is preferred over `seatd-launch`. |
+| 5 | Live defaults | `dracut/vmklive/adduser.sh` | Done by `patches/0004`: hostname `oxcy-live`, password `oxcy` (root and the live user), sudoers file `99-xcyos-live` and polkit rules `oxcy-live.rules`; the live user stays `anon`. Optional: add `seat` group membership there if the seatd-group session path is preferred over `seatd-launch`. |
 | 6 | `version` file | `version` | Track fork revisions, e.g. `0.26-xcyos1`. |
 
 ## Optional backports (from d77void's mklive.sh)
@@ -54,7 +55,8 @@ Audit every file mklive injects: another Void derivative's ISO still says
 * **`installer.sh`** — the dialog TUI remains available on the ISO for
   classic Void-style installs; `oxcy install` (and `--guided`) is the
   xcyOS path, the one that sets up btrfs, Limine, snapper and LUKS.
-* **dracut modules** — `vmklive`, `autoinstaller`, `netmenu` stay pristine:
+* **dracut modules** — `vmklive`, `autoinstaller`, `netmenu` stay pristine
+  (the online image leaves `autoinstaller` out, patch 0006):
   `live.autologin` (our session entry) and `root=live:` handling are exactly
   what they already implement.
 

@@ -1,0 +1,67 @@
+# packages.online.txt — what the ONLINE image carries: a console, the network
+# and the installer (ADR-X105). The installed system does not come from here:
+# the installer downloads the list in packages.xcywm.txt.
+#
+# `oxcy-iso/src/online.rs` then removes the firmware, modules and data an
+# installer never uses. Every package here is paid for in download time.
+
+# --- The system the installer runs in ---------------------------------------------
+base-files
+bash
+coreutils
+findutils
+diffutils
+grep
+sed
+gawk
+gzip
+tar
+less
+which
+util-linux
+procps-ng
+shadow
+sudo
+runit-void
+kmod
+eudev
+kbd
+terminus-font                     # readable on a high-resolution console
+tzdata                            # the installer's time zone list
+iana-etc
+glibc-locales                     # the installer's language list
+xbps
+
+# --- xcyOS (OXCY OVERLAY) ---------------------------------------------------------
+oxcy                              # the installer
+oxcy-defaults
+oxcy-keyring                      # the key and the repository line
+
+# --- Disks ------------------------------------------------------------------------
+gptfdisk                          # sgdisk: GPT partitioning
+parted                            # partprobe: re-read the partition table
+cryptsetup                        # LUKS2 (--luks)
+ntfs-3g                           # ntfsresize: shrink Windows to make room
+btrfs-progs
+e2fsprogs
+xfsprogs
+f2fs-tools
+dosfstools
+efibootmgr
+
+# --- Network ----------------------------------------------------------------------
+NetworkManager                    # capital N and M — the actual Void name
+dbus
+iproute2
+iputils
+iw
+wireless-regdb                    # 5 GHz channels
+ca-certificates
+chrony                            # a wrong clock breaks TLS
+aria2                             # sixteen downloads at once
+linux-firmware-network
+linux-firmware-broadcom           # Wi-Fi of many laptops and Macs
+wifi-firmware
+
+pciutils
+usbutils
