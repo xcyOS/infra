@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/banner.svg"><img src="assets/banner.svg" alt="infra: how the image is made" width="100%"></picture></p>
+
 # xcyOS image builder
 
 How the xcyOS live image is made: the patches to void-mklive, the package list
@@ -6,6 +8,8 @@ of the image and the files added to the live system.
 This repository is a copy. It is written from the xcyOS source tree by
 `oxcy export`, `.oxcy-commit` names the commit, and `SHA256SUMS` lists every file.
 A change made here is lost at the next export.
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/image-flow.svg"><img src="assets/image-flow.svg" alt="From Void to an image: void-mklive at one pinned commit, the patches, the package list, the added files, the image, the USB stick" width="100%"></picture></p>
 
 | Path | What |
 |---|---|
